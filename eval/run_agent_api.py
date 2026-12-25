@@ -112,13 +112,44 @@ class VectorClient:
             return
         raise ValueError("Vector's rendered prompt differs from the local model prompt")
 
+    def _sanitize_messages(self, messages):
+        sanitized = []
+        for m in messages:
+            role = m.get("role")
+            if role == "tool":
+                label = m.get("name") or m.get("tool_call_id") or "tool"
+                content = m.get("content")
+                if content is None:
+                    content = ""
+                elif not isinstance(content, str):
+                    content = json.dumps(content)
+                sanitized.append({
+                    "role": "user",
+                    "content": f"[{label} result]\n{content}",
+                })
+                continue
+
+            content = m.get("content")
+            if content is None:
+                content = ""
+            elif not isinstance(content, str):
+                content = json.dumps(content)
+
+            clean = {"role": role, "content": content}
+            if m.get("name"):
+                clean["name"] = m["name"]
+            sanitized.append(clean)
+        return sanitized
+
     async def generate_text(self, prompt, sampling_params, *, request_id, messages, tools,
                             chat_template_kwargs, prompt_token_ids=None):
         import httpx
 
+        api_messages = messages if self.is_vector else self._sanitize_messages(messages)
+
         payload = {
             "model": self.api_model,
-            "messages": messages,
+            "messages": api_messages,
             "stream": True,
             "max_tokens": sampling_params.max_tokens,
             "temperature": sampling_params.temperature,
@@ -126,7 +157,8 @@ class VectorClient:
         }
         if tools:
             payload["tools"] = tools
-            payload["tool_choice"] = "none"
+            if self.is_vector:
+                payload["tool_choice"] = "none"
 
         if self.is_vector:
             payload["chat_template_kwargs"] = chat_template_kwargs
@@ -153,6 +185,7 @@ class VectorClient:
                         returned_prompt_ids = None
                         output_token_ids = []
                         text_parts = []
+                        tool_calls_by_idx = {}
                         finish_reason = None
                         event_lines = []
                         stream_done = False
@@ -183,6 +216,19 @@ class VectorClient:
                             delta = choice.get("delta") or {}
                             if delta.get("content"):
                                 text_parts.append(delta["content"])
+                            if delta.get("tool_calls"):
+                                for tc in delta["tool_calls"]:
+                                    idx = tc.get("index", 0)
+                                    entry = tool_calls_by_idx.setdefault(
+                                        idx, {"id": "", "type": "function", "function": {"name": "", "arguments": ""}}
+                                    )
+                                    if tc.get("id"):
+                                        entry["id"] = tc["id"]
+                                    fn = tc.get("function") or {}
+                                    if fn.get("name"):
+                                        entry["function"]["name"] += fn["name"]
+                                    if fn.get("arguments"):
+                                        entry["function"]["arguments"] += fn["arguments"]
                             if choice.get("finish_reason") is not None:
                                 finish_reason = choice["finish_reason"]
 
@@ -205,6 +251,19 @@ class VectorClient:
                             return text, finish_reason
 
                         text = "".join(text_parts)
+                        if not text and tool_calls_by_idx:
+                            formatted_calls = []
+                            for i in sorted(tool_calls_by_idx):
+                                fn = tool_calls_by_idx[i].get("function") or {}
+                                name = fn.get("name", "")
+                                raw_args = fn.get("arguments", "{}")
+                                try:
+                                    args_obj = json.loads(raw_args) if isinstance(raw_args, str) else raw_args
+                                except json.JSONDecodeError:
+                                    args_obj = raw_args
+                                payload_obj = {"name": name, "arguments": args_obj}
+                                formatted_calls.append(f"<tool_call>{json.dumps(payload_obj)}</tool_call>")
+                            text = "\n".join(formatted_calls)
                         if not text and output_token_ids:
                             text = self.tokenizer.decode(
                                 output_token_ids,

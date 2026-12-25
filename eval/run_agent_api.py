@@ -251,7 +251,7 @@ class VectorClient:
                             return text, finish_reason
 
                         text = "".join(text_parts)
-                        if not text and tool_calls_by_idx:
+                        if tool_calls_by_idx:
                             formatted_calls = []
                             for i in sorted(tool_calls_by_idx):
                                 fn = tool_calls_by_idx[i].get("function") or {}
@@ -263,7 +263,7 @@ class VectorClient:
                                     args_obj = raw_args
                                 payload_obj = {"name": name, "arguments": args_obj}
                                 formatted_calls.append(f"<tool_call>{json.dumps(payload_obj)}</tool_call>")
-                            text = "\n".join(formatted_calls)
+                            text = "\n".join(filter(None, [text] + formatted_calls))
                         if not text and output_token_ids:
                             text = self.tokenizer.decode(
                                 output_token_ids,

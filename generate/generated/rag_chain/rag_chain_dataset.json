@@ -1,0 +1,825 @@
+{
+  "summary": {
+    "mode": "dag",
+    "target_node": "task_2",
+    "target_category": "rag",
+    "target_native_task_id": 0,
+    "num_samples_per_task": 2,
+    "num_samples": 2,
+    "seed": 0,
+    "pool_task_ids": null,
+    "pin_index": null,
+    "pin_indices": null,
+    "distinct_tasks": false,
+    "shuffle_task_labels": false,
+    "target_task_ids": null
+  },
+  "samples": [
+    {
+      "target_native_task_id": 0,
+      "target_node_id": "task_2",
+      "sample_idx": 0,
+      "prompt": "Solve task 2. Once you have its result, call the submit_answers tool once with the result of task 2.\n\nTask 1:\nTo get task_1_input, call the get_input tool with task_index=1 and input_dependencies=[].\nAnswer the question in task_1_input using the provided context.\nOutput the result as task_1_out = {\"result\": {\"answer\": \"<short answer>\", \"sp\": [[\"<title>\", <zero_based_sentence_index>], ...]}}, where \"sp\" is a list of supporting facts, each represented as a pair: article title and the zero-based index of the sentence in the context.\n\nTask 2:\nTo get task_2_input, call the get_input tool with task_index=2 and input_dependencies=[task_1_out], substituting the actual values.\nAnswer the question in task_2_input using the provided context.\nOutput the result as task_2_out = {\"result\": {\"answer\": \"<short answer>\", \"sp\": [[\"<title>\", <zero_based_sentence_index>], ...]}}, where \"sp\" is a list of supporting facts, each represented as a pair: article title and the zero-based index of the sentence in the context.\n",
+      "node_outputs": [
+        {
+          "node_id": "task_1",
+          "task_number": 1,
+          "native_task_id": 76,
+          "native_task_name": "hotpotqa_distractor_5a8ea94b5542995085b3746c",
+          "output_value": {
+            "answer": "Lyndon B. Johnson",
+            "sp": [
+              ["The Power Broker", 0],
+              ["Robert Caro", 0]
+            ]
+          },
+          "comparator": "hotpotqa",
+          "parent_ids": [],
+          "input_value": {
+            "question": "Who else did the author of The Power Broker write a biography of?",
+            "context": [
+              [
+                "The Power Broker",
+                ["The Power Broker: Robert Moses and the Fall of New York is a Pulitzer Prize-winning biography of Robert Moses by Robert Caro.", " The book focuses on the creation and use of power in local and state politics, as witnessed through Moses' use of unelected positions to design and implement dozens of highways and bridges, sometimes at great cost to the communities he nominally served.", " It has been repeatedly named one of the best biographies of the 20th century, and has been highly influential on city planners and politicians throughout the United States."]
+              ],
+              [
+                "Capitol Punishment (book)",
+                ["Capitol Punishment: The Hard Truth About Washington Corruption From America's Most Notorious Lobbyist is a non-fiction 300-page memoir by former American lobbyist Jack Abramoff, published by WNDbooks in November 2011.", " The book, described as an \"account of his political triumphs, serial lawbreaking and unethical conduct\" by the \"Washington Post\", details the author's life in Washington as a power broker and lobbyist.", " In its last chapter, titled \"Path to Reform\", Abramoff lists a number of proposals to eliminate bribery of government officials."]
+              ],
+              [
+                "Robert Caro",
+                ["Robert Allan Caro (born October 30, 1935) is an American journalist and author known for his biographies of United States political figures Robert Moses and Lyndon B. Johnson."]
+              ],
+              [
+                "Captan Jack Wyly",
+                ["Captan Jack Wyly, Sr. (December 30, 1917 \u2013 July 14, 2006), was a colorful attorney in Lake Providence, Louisiana, who in the 1960s and 1970s was a leader of conservatives within his state's dominant Democratic Party.", " He was known for his 1960s-style suits and hats.", " His massive wealth enabled him to act as a power broker over nearly every aspect of Lake Providence affairs."]
+              ],
+              [
+                "Stephen M. Sweeney",
+                ["Stephen M. \"Steve\" Sweeney (born June 11, 1959) is an American executive, political power broker, and Democratic Party politician who currently serves as the President of the New Jersey Senate.", " He has served in the New Jersey State Senate since 2002, where he represents the 3rd Legislative District.", " On November 23, 2009, Sweeney was selected as Senate President-designate, replacing former Gov. Richard Codey."]
+              ],
+              [
+                "Power broker (politics)",
+                ["A power broker is a person who influences people to vote towards a particular client (i.e. elected official or referendum) in exchange for political and financial benefits.", " Power brokers can also negotiate deals with other power brokers to meet their aims."]
+              ],
+              [
+                "Raymond Lesniak",
+                ["Raymond J. \"Ray\" Lesniak (born May 7, 1946) is an American Democratic Party politician, who has been serving in the New Jersey State Senate since 1983, where he represents the 20th Legislative District.", " Before entering New Jersey's upper house, the Senate, Lesniak served in the General Assembly from 1978 to 1983.", " Lesniak is considered a major power broker in the Democratic Party, having served as New Jersey Democratic State Chairman and New Jersey Chair for Clinton/Gore and Gore/Lieberman.", " Lesniak was a candidate for Governor of New Jersey in the 2017 election."]
+              ],
+              [
+                "Joachim Kempin",
+                ["Joachim Kempin (born in 1942) is a German-born businessman and retired Senior Vice President of Microsoft Corporation.", " He ran Microsoft's division selling operating software to PC manufacturers for 15 years.", " He is also the author of \"Resolve and Fortitude: Microsoft's \"Secret Power Broker\" Breaks His Silence\"."]
+              ],
+              [
+                "Edward Dean Adams",
+                ["Edward Dean Adams (9 April 1846 \u2013 20 May 1931) was an American businessman, banker, power broker and numismatist.", " He was the president of Niagara Falls Hydraulic Power and Manufacturing Company which built the first hydroelectric power plants in Niagara Falls, Canada.", " The Adams Power Plant Transformer House is named after him.", " He was \u201cconspicuously successful in corporate reorganizations\u201d."]
+              ],
+              [
+                "Shaun Going",
+                ["Shaun Going is a Canadian construction engineer who was arrested by Serbia in August 2000 and charged with terrorism.", " An acknowledged power broker with \"enormous influence known to bribe and fraternise with other powerful figures in the region, including the Kosovo Liberation Army, he was quickly defended by Canada who insisted on his innocence."]
+              ]
+            ]
+          },
+          "wrong_inputs": []
+        },
+        {
+          "node_id": "task_2",
+          "task_number": 2,
+          "native_task_id": 0,
+          "native_task_name": "hotpotqa_distractor_5ab65fda55429954757d3269",
+          "output_value": {
+            "answer": "DC Comics",
+            "sp": [
+              ["Jean Loring", 0],
+              ["Atom (Ray Palmer)", 0],
+              ["Atom (Ray Palmer)", 2]
+            ]
+          },
+          "comparator": "hotpotqa",
+          "parent_ids": ["task_1"],
+          "input_value": {
+            "question": "Who published the comic book in which Jean Loring was a supporting character and primary love interest of The Atom (Dr. Ray Palmer) is a fictional superhero appearing in American comic books?",
+            "context": [
+              [
+                "Rumiko Fujikawa",
+                ["Rumiko Fujikawa is a fictional character, a supporting character appearing in American comic books published by Marvel Comics.", " Created by writer Kurt Busiek and artist Sean Chen, the character made her first appearance in \"The Invincible Iron Man\" vol.", " 3 #4 (May 1998).", " A supporting character of Iron Man, she was Tony's primary love interest throughout the duration of the series."]
+              ],
+              [
+                "Jean Loring",
+                ["Jean Loring is a fictional character in comic books published by DC Comics, formerly associated with superhero the Atom for whom she was a supporting character and primary love interest.", " She first appeared in \"Showcase\" #34 (September\u2013October 1961), created by Gardner Fox and Gil Kane.", " The character appeared continually in minor roles until the 2004 storyline \"Identity Crisis\", in which she suffered a mental breakdown and murdered Sue Dibny, wife of the Elongated Man.", " This would later lead Loring to assume the mantle of the supervillain Eclipso."]
+              ],
+              [
+                "Barbara Gordon",
+                ["Barbara Gordon is a fictional superhero appearing in American comic books published by DC Comics, commonly in association with the superhero Batman.", " The character was created by William Dozier, Julius Schwartz, and Carmine Infantino.", " At the request of the producers of the 1960s \"Batman\" television series, DC editor Schwartz called for a new female counterpart to the superhero Batman that could be introduced into publication and the third season of the show simultaneously.", " The character subsequently made her first comic book appearance as Batgirl in \"Detective Comics\" #359, titled \"The Million Dollar Debut of Batgirl!\"", " (January 1967), by writer Gardner Fox and artist Carmine Infantino."]
+              ],
+              [
+                "Lois Lane",
+                ["Lois Lane is a fictional character appearing in American comic books published by DC Comics.", " Created by writer Jerry Siegel and artist Joe Shuster, she first appeared in \"Action Comics\" #1 (June 1938).", " Lois is a reporter for the Metropolis newspaper, the \"Daily Planet\", an award-winning journalist and the primary love interest of the superhero Superman."]
+              ],
+              [
+                "Atom (Ray Palmer)",
+                ["The Atom (Dr. Ray Palmer) is a fictional superhero appearing in American comic books published by DC Comics.", " The character was created by editor and co-plotter Julius Schwartz, writer Gardner Fox and penciler Gil Kane.", " The Atom was one of the first superheroes of the Silver Age of comic books and debuted in \"Showcase\" #34 (October 1961)."]
+              ],
+              [
+                "Snapper Carr",
+                ["Lucas \"Snapper\" Carr is a fictional character appearing in American comic books published by DC Comics.", " The character, whose fictional nickname is almost always used by other characters in favor of his given name, was created by Gardner Fox (writer) and Mike Sekowsky (penciller), and made his first appearance in \"The Brave and the Bold\" in February 1960.", " From 1960 to 1969, Snapper Carr appeared as a supporting character to the Justice League of America, a superhero team.", " The character occasionally appeared in comics featuring the Justice League from 1969 to 1989, when the \"Invasion!", "\" limited-series comic book gave him superpowers.", " He was associated with a new superhero team, The Blasters, in various comics until 1993, when he lost his powers and became a main character in the \"Hourman\" comic book.", " After the cancellation of \"Hourman\" in April 2001, he became a main character in the \"Young Justice\" comic book beginning in December 2001.", " \"Young Justice\" was cancelled in May 2003, and he became associated with the governmental organization Checkmate, a role revealed when the character played a small but important role in the 2007-2008 limited series comic book \"52 Aftermath: The Four Horsemen\".", " The character made major appearances in \"Final Crisis: Resist\" in December 2008 and \"Justice League of America 80-Page Giant\" in November 2009."]
+              ],
+              [
+                "Spider-Man",
+                ["Spider-Man is a fictional superhero appearing in American comic books published by Marvel Comics.", " The character was created by writer-editor Stan Lee and writer-artist Steve Ditko, and first appeared in the anthology comic book \"Amazing Fantasy\" #15 (August 1962) in the Silver Age of Comic Books.", " Lee and Ditko conceived the character as an orphan being raised by his Aunt May and Uncle Ben in New York City after his parents Richard and Mary Parker were killed in a plane crash, and as a teenager, having to deal with the normal struggles of adolescence in addition to those of a costumed crime-fighter.", " Spider-Man's creators gave him super strength and agility, the ability to cling to most surfaces, shoot spider-webs using wrist-mounted devices of his own invention, which he calls \"web-shooters\", and react to danger quickly with his \"spider-sense\", enabling him to combat his foes."]
+              ],
+              [
+                "Superman",
+                ["Superman is a fictional superhero appearing in American comic books published by DC Comics.", " The character was created by writer Jerry Siegel and artist Joe Shuster, high school students living in Cleveland, Ohio, in 1933.", " They sold Superman to Detective Comics, the future DC Comics, in 1938.", " Superman debuted in \"Action Comics\" #1 (cover-dated June 1938) and subsequently appeared in various radio serials, newspaper strips, television programs, films, and video games.", " With this success, Superman helped to create the superhero archetype and establish its primacy within the American comic book.", " The character is also referred to by such epithets as the Big Blue Boy Scout, the Man of Steel, the Man of Tomorrow, and the Last Son of Krypton."]
+              ],
+              [
+                "Nova (Richard Rider)",
+                ["Nova (Richard Rider) is a fictional superhero appearing in American comic books published by Marvel Comics.", " The character appeared historically as the star of his own series, and at other times, as a supporting character in team books such as \"The New Warriors\".", " He is a member of the intergalactic police force known as the Nova Corps, for which he gained superhuman abilities including enhanced strength, flight and resistance to injury."]
+              ],
+              [
+                "Valkyrie (Marvel Comics)",
+                ["Valkyrie is a fictional superhero appearing in American comic books published by Marvel Comics.", " The character was created by Roy Thomas and John Buscema, based on the Norse mythological figure Brynhildr.", " The character first appeared in \"The Avengers\" #83 (December 1970) and has become a mainstay of the superhero team known as the Defenders.", " An Asgardian by birth, Valkyrie, also known by her real name, Brunnhilde, was selected by Odin to lead the Valkyrior.", " Among her other aliases are Barbara Denton-Norriss, Samantha Parrington, Sian Bowen, and Annabelle Riggs who were all host bodies to the spirit of Brunnhilde.", " Samantha Parrington, a previous host of Brunnhilde, later received Valkyrie's powers and became a member of the Defenders herself.", " An ally and one-time love interest of Thor, she was ranked 30th in IGN's list of \"The Top 50 Avengers\", and 65th in \"Comics Buyer's Guide's\" \"100 Sexiest Women in Comics\" list."]
+              ]
+            ]
+          },
+          "wrong_inputs": [
+            {
+              "input": {
+                "question": "In what location did both the fireworks shows Wishes: A Magical Gathering of Disney Dreams and Happily Ever After take place?",
+                "context": [
+                  [
+                    "Tomorrowland Transit Authority PeopleMover",
+                    ["The Tomorrowland Transit Authority PeopleMover, formerly known as the WEDWay PeopleMover from 1975 until 1994 and the Tomorrowland Transit Authority from 1994 until 2010, is a PeopleMover system in Tomorrowland in the Magic Kingdom at the Walt Disney World Resort in Orlando, Florida.", " Themed as an urban mass transit system of the future, the ride takes passengers on a tour around the second floor of many attractions in Tomorrowland.", " It is also the lone remaining Magic Kingdom attraction to still have corporate sponsorship as a result of Kodak ending its sponsorship with Mickey's Philharmagic on December 31, 2012 (\"Happily Ever After\", the nighttime projection and fireworks show at Cinderella Castle, is sponsored by PANDORA, but it is not considered an attraction)."]
+                  ],
+                  [
+                    "Snow White: Happily Ever After (video game)",
+                    ["Snow White: Happily Ever After is a North America-exclusive video game that was released in 1994 for the Super Nintendo Entertainment System.", " The game was targeted for female video game players.", " It is based on the 1990 animated Filmation movie \"Happily Ever After\"; as opposed to the classic Disney film."]
+                  ],
+                  [
+                    "Happily Ever After (1990 film)",
+                    ["Happily Ever After (also known as Snow White in the Land of Doom, Snow White: Happily Ever After and Happily Ever After: Snow White's Greatest Adventure) is a 1990 American animated musical fantasy film written by Robby London and Martha Moran, and directed by John Howley.", " The film stars Irene Cara, Malcolm McDowell, Edward Asner, Carol Channing, Dom DeLuise and Phyllis Diller.", " Its story is a continuation of the fairy tale \"Snow White\", wherein the titular heroine and the Prince are about to be married, but the late evil Queen's brother Lord Maliss appears to seek revenge upon them.", " The film replaces the Dwarfs with their female cousins, called the Dwarfelles."]
+                  ],
+                  [
+                    "Time travel romance",
+                    ["Time travel romance is a subgenre of romantic fiction associational to Paranormal romance.", " Time travel romance focuses on romantic love and includes an element of time travel.", " Time travel romance stories may or may not have a happily ever after ending.", " Jude Deveraux's A Knight in Shining Armor is one of the best known time travel romance novels of all time, famous for the lack of a happily ever after ending.", " Time travel romances feature at least one character transported to an unfamiliar time period.", " A recurring theme is the conflict of falling in love and subsequently the character must decide to stay in the alternate time or return to the time he/she came from."]
+                  ],
+                  [
+                    "Disney's Celebrate America",
+                    ["Disney's Celebrate America is a seasonal fireworks show that premiered on July 3, 2008 at the Magic Kingdom theme park in the Walt Disney World outside Orlando, Florida, and on July 4 of that same year at Disneyland in Anaheim, California.", " The 15-minute show, produced by Walt Disney Creative Entertainment under creative director Steve Davison, celebrates the traditions, spirit and music of the United States of America, and is shown in lieu of the regular fireworks shows on both July 3 and 4 at Walt Disney World and Disneyland.", " While both parks use the same soundtrack, the fireworks used are different, due to Anaheim's fireworks laws being more strict."]
+                  ],
+                  [
+                    "Wishes: A Magical Gathering of Disney Dreams",
+                    ["Wishes: A Magical Gathering of Disney Dreams was a fireworks show at the Magic Kingdom theme park of Walt Disney World.", " The show debuted at the park on October 9, 2003, and was developed by Walt Disney Creative Entertainment, under the direction of VP Parades & Spectaculars, Steve Davison, who was assigned to create a replacement for the 32-year-old \"Fantasy in the Sky\" fireworks.", " Several variations of the show at Walt Disney World include \"Happy HalloWishes\" during \"Mickey's Not-So-Scary Halloween Party\", \"Holiday Wishes\" during \"Mickey's Very Merry Christmas Party\", and \"Magic, Music and Mayhem\" during the 2007 event \"Disney's Pirate and Princess Party\".", " The version at Disneyland Park in Disneyland Paris premiered on July 16, 2005 and had its final show on August 25, 2007.", " The show at the Magic Kingdom was sponsored by Pandora Jewelry.", " On February 9, 2017 it was announced by the Disney Parks Blog that \"Wishes\" would conclude its 13 year run at the Magic Kingdom.", " The show was presented for the last time on May 11, 2017 at the Magic Kingdom Park and was replaced by \"Happily Ever After\" on May 12, 2017."]
+                  ],
+                  [
+                    "Happily N'Ever After",
+                    ["Happily N'Ever After is a 2007 German-American computer-animated fantasy family film directed by Paul J. Bolger, produced by John H. Williams, written by Rob Moreland and based on the fairy tales of the Brothers Grimm and Hans Christian Andersen.", " The title is the opposite of a stock phrase, \"happily ever after\"; the name is contracted with an apostrophe between the N and the E.", " The film stars the voices of Sarah Michelle Gellar, Freddie Prinze, Jr., Andy Dick, Wallace Shawn, Patrick Warburton, Sigourney Weaver, and George Carlin in his final film appearance.", " The film was theatrically released on January 5, 2007 by Lionsgate, and was released on DVD and Blu-ray on May 1, 2007 by Roadshow Entertainment.", " The film earned $38 million on a $47 million budget.", " A direct-to-video sequel, \"\", was released on March 24, 2009."]
+                  ],
+                  [
+                    "Imagine... A Fantasy in the Sky",
+                    ["Imagine... A Fantasy in the Sky was a fireworks show at the Disneyland Resort in Anaheim, California that ran from November 1, 2004 to April 30, 2005.", " It was a relatively small show intended to bridge the gap between two of Disneyland's most extravagant fireworks shows of all time: \"Believe... There's Magic in the Stars\" and \"Remember... Dreams Come True\".", " In November 2004 \"Imagine\" was performed at the Rivers of America due to the refurbishment of Sleeping Beauty Castle."]
+                  ],
+                  [
+                    "Disney Dreams!",
+                    ["Disney Dreams!", " was a nighttime spectacular at Disneyland Park in Disneyland Paris.", " It was designed specially for the 20th anniversary of the park and ran until 24 March 2017 after which it was replaced by \"Disney Illuminations\".", " Conceived by \"World of Color\" creator Steve Davison, the show features projection mapping onto the park's castle, fireworks, water fountains, fire, music, lasers, searchlights, mist screens and other special effects.", " Since spring 2011, Dreams began testing with original projector animations but, in late 2011, some scenes that were tested in early 2011 were deleted and others were changed.", " Using the technique of projection mapping, the castle can be visually transformed in numerous ways such as shrinking, spinning and turrets flipping."]
+                  ],
+                  [
+                    "Happily Ever After (Magic Kingdom)",
+                    ["Happily Ever After is a fireworks and projection mapping show which debuted at the Magic Kingdom on May 12, 2017.", " Unlike its predecessor, \"\", the show includes projection mapping across Cinderella Castle, lasers, and searchlights, in addition to pyrotechnics.", " The show includes characters and music from a wide array of Disney films.", " The music also includes a theme song from Angie Keilhauer and Jordan Fisher."]
+                  ]
+                ]
+              },
+              "output": {
+                "answer": "Magic Kingdom",
+                "sp": [
+                  ["Wishes: A Magical Gathering of Disney Dreams", 0],
+                  ["Happily Ever After (Magic Kingdom)", 0]
+                ]
+              }
+            },
+            {
+              "input": {
+                "question": "What dramatic work does Eugene Onegin and Il trovatore have in common?",
+                "context": [
+                  [
+                    "Onegin (film)",
+                    ["Onegin is a 1999 British-American romantic drama film based on Alexander Pushkin's novel in verse \"Eugene Onegin\", co-produced by British and American companies and shot mostly in the United Kingdom.", " \"Onegin\" is Martha Fiennes' directorial debut and stars her brother Ralph Fiennes in the role of Yevgeny (Eugene) Onegin, Liv Tyler as Tatiana, Irene Worth as Princess Alina and Toby Stephens as Lensky.", " Two other Fiennes siblings were involved in the project: Magnus Fiennes wrote the music and Sophie Fiennes appeared in a minor role."]
+                  ],
+                  [
+                    "Il trovatore",
+                    ["Il trovatore (] ; Italian for \"The Troubadour\") is an opera in four acts by Giuseppe Verdi to an Italian libretto largely written by Salvadore Cammarano, based on the play \"El trovador\" (1836) by Antonio Garc\u00eda Guti\u00e9rrez.", " It was Guti\u00e9rrez's most successful play, one which Verdi scholar Julian Budden describes as \"a high flown, sprawling melodrama flamboyantly defiant of the Aristotelian unities, packed with all manner of fantastic and bizarre incident.\""]
+                  ],
+                  [
+                    "The Golden Gate (Seth novel)",
+                    ["The Golden Gate (1986) is the first novel by poet and novelist Vikram Seth.", " The work is a novel in verse composed of 590 Onegin stanzas (sonnets written in iambic tetrameter, with the rhyme scheme following the \"ababccddeffegg\" pattern of \"Eugene Onegin\").", " It was inspired by Charles Johnston's translation of Pushkin's \"Eugene Onegin\"."]
+                  ],
+                  [
+                    "Frank Guarrera",
+                    ["Frank Guarrera (December 3, 1923 \u2013 November 23, 2007) was an Italian-American lyric baritone who enjoyed a long and distinguished career at the Metropolitan Opera, singing with the company for a total of 680 performances.", " He performed 35 different roles at the Met, mostly from the Italian and French repertories, from 1948 through 1976.", " His most frequent assignments at the house were as Escamillo in Georges Bizet's \"Carmen\", Marcello in Giacomo Puccini's \"La Boh\u00e8me\", Valentin in Charles Gounod's \"Faust\", and Ping in Puccini's \"Turandot\".", " He was also an admired interpreter of Mozart roles, establishing himself in the parts of both Guglielmo and Don Alfonso in \"Cos\u00ec fan tutte\" and Count Almaviva in \"Le nozze di Figaro\".", " Most of the roles he portrayed were from the lyric repertoire, such as the title role in Tchaikovsky's \"Eugene Onegin\", but he also sang some heavier roles at the Met like Amonasro in \"A\u00efda\", Jack Rance in \"La fanciulla del West\" and Il conte di Luna in \"Il trovatore\"."]
+                  ],
+                  [
+                    "Eugene Onegin (opera)",
+                    ["Eugene Onegin (Russian: \u0415\u0432\u0433\u0435\u043d\u0438\u0439 \u041e\u043d\u0435\u0433\u0438\u043d , \"Yevg\u00e9ny On\u00e9gin\"), Op.", " 24, is an opera (\"lyrical scenes\") in 3 acts (7 scenes), composed by Pyotr Ilyich Tchaikovsky.", " The libretto, organised by the composer himself, very closely follows certain passages in Alexander Pushkin's novel in verse, retaining much of his poetry.", " Tchaikovsky's friend Konstantin Shilovsky contributed M. Triquet's verses in Act 2, Scene 1, while Tchaikovsky himself arranged the text for Lensky's arioso in Act 1, Scene 1, and almost all of Prince Gremin's aria in Act 3, Scene 1."]
+                  ],
+                  [
+                    "Igor Dronov",
+                    ["Igor Arturovich Dronov (Russian: \u0418\u0433\u043e\u0440\u044c \u0410\u0440\u0442\u0443\u0440\u043e\u0432\u0438\u0447 \u0414\u0440\u043e\u043d\u043e\u0432 ; born 1 January 1963) is a Moscow-born Russian conductor and Honoured Artist of Russia who graduated from the Moscow Conservatory where he studied under Boris Tevlin and Dmitry Kitaenko.", " From 1991 to 1996 he worked as a conductor at the Bolshoi Theatre, where he conducted music for such productions as \"Aleko\", \"Faust\", both \"The Fallen Woman\" and Giuseppe Verdi's \"Il Trovatore\", \"Miserly Knight\" and \"Eugene Onegin\".", " In 1992 he became professor of conducting at the same place he graduated from and is still works there.", " Currently he works as principal conductor at the Studio for New Music where he records his CDs.", " He is also a guest conductor at the Russian National Orchestra and is a conductor of both Premiere and Russian Philharmonia.", " Besides national appearances he also appeared overseas in such countries as Austria, Belgium, Czech Republic, Finland, France, Germany, Italy, the Netherlands, Romania, Switzerland, Spain, Taiwan, in Vatican City and the United States."]
+                  ],
+                  [
+                    "Anna Nechaeva",
+                    ["Anna Nechaeva is Russian soprano singer who was born in Saratov and used attend its Conservatory in 1996.", " Later she was offered to perform the role of \"Tatiana\" in \"Eugene Onegin\" at the Saint Petersburg Conservatory and by 2003 became a soloist at the Saint Petersburg Opera where she continued her original role as well as other title roles in Giacomo Puccini's \"Gianni Schicchi\", Madama Butterfly, and \"Suor Angelica\".", " From 2008 to 2011 she became a soloist at the Mikhaylovsky Theatre where she performed roles of \"Nedda\" in \"Pagliacci\" and \"Rachel\" in \"The Jews\" as well as the title roles of \"Rusalka\" and of course \"Tatiana\" in \"Eugene Onegin\".", " In 2012, she made her first public appearance with Bolshoi Theatre where she sang in \"The Enchantress\" portraying \"Nastasya\" becoming soloist there the same year.", " After her debut, she performed such roles as \"Iolanta\" in an opera of the same name as well as \"Liu\" in \"Turandot\" and \"Yaroslavna\" in \"Prince Igor\"."]
+                  ],
+                  [
+                    "J\u0101nis Liepi\u0146\u0161 (conductor)",
+                    ["J\u0101nis Liepi\u0146\u0161 (born August 7, 1988 in Riga, Latvia) is a Latvian conductor.", " Since 2014, he is the conductor at the Latvian National Opera and Ballet.", " For the LNO, he has conducted for productions of Il trovatore, Le Villi.", " Gianni Schicchi, Eugene Onegin, Romeo and Juliet, Scheherezade and Her Tales and La Bayadere; he was the conductor and musical director for the ballet Raymonda and operetta Die Fledermaus."]
+                  ],
+                  [
+                    "Il trovatore discography",
+                    ["This is a partial discography of Giuseppe Verdi's opera \"Il trovatore\" (\"The Troubadour\") and \"Le trouv\u00e8re\" (the revised version in French translation).", " At least 83 recordings exist of the opera as a whole, made between 1912 and 2011, although not all of them are absolutely complete.", " Of these, 45 are live audio recordings, 22 are studio audio recordings, and 16 are videos or movies.", " \"Il trovatore\" was first performed at the Teatro Apollo, Rome on 19 January 1853.", " \"Le trouv\u00e8re\" was first presented on 12 January 1857."]
+                  ],
+                  [
+                    "Yuri Mazurok",
+                    ["Yuri Ant\u00f3novich Mazur\u00f3k (Russian \u042e\u0301\u0440\u0438\u0439 \u0410\u043d\u0442\u043e\u0301\u043d\u043e\u0432\u0438\u0447 \u041c\u0430\u0437\u0443\u0440\u043e\u0301\u043a, 18 July 1931 in Kra\u015bnik \u2013 April 2006 in Moscow) was a Russian operatic baritone of Ukrainian ethnicity.", " He sang leading roles with major opera houses internationally, including the Bolshoi Theatre, where he made his debut as Eugene Onegin, to become his most famous part, in 1963, the Canadian Opera Company, the Metropolitan Opera (\"La traviata\", \"Eugene Onegin\", and \"Tosca\"), the Royal Opera, London, and the Vienna State Opera."]
+                  ]
+                ]
+              },
+              "output": {
+                "answer": "opera",
+                "sp": [
+                  ["Eugene Onegin (opera)", 1],
+                  ["Il trovatore", 0]
+                ]
+              }
+            },
+            {
+              "input": {
+                "question": "What is a publication that the host of Reid Report politically comments in?",
+                "context": [
+                  [
+                    "The New York Enterprise Report",
+                    ["The New York Enterprise Report or \"' NY Report\"' is a media company based in New York City, New York.", " The company is founded on the belief that all business owners should have access to the expertise that will help them grow their companies.", " The business caters to entrepreneurs and executives who constantly seek better ways to operate and grow.", " Through NY Report\u2019s multi-media platforms, they provide their readers with access to knowledge from experts and inspiration from successful entrepreneurs.The publication mainly covers local small businesses, that are located within the Greater New York Area.", " The magazine uses expert-written news articles, tips, advice and other helpful resources to help small business owners expand their company.", " The New York Enterprise Report puts out a monthly publication as well as publishes daily articles and interviews on their website to help people grow their businesses."]
+                  ],
+                  [
+                    "Joy-Ann Reid",
+                    ["Joy-Ann M. Lomena-Reid (born December 8, 1968), also known as Joy Reid, is an American cable television host and a national correspondent at MSNBC.", " She is also a regular political commentator on both television and in publications such as \"The Daily Beast\".", " In 2016, she wrote a book on the recent history of the Democratic Party, called \"Fracture: Barack Obama, the Clintons, and the Racial Divide\"."]
+                  ],
+                  [
+                    "The Reid Report",
+                    ["The Reid Report is an hour-long weekday U.S. and world political commentary program on MSNBC.", " Hosted by Joy-Ann Reid, it premiered on February 24, 2014, in the time slot formerly occupied by \"NewsNation with Tamron Hall\".", " The show ended on February 27, 2015 due to low ratings."]
+                  ],
+                  [
+                    "Hamoodur Rahman Commission Report",
+                    ["The Hamoodur Rahman Commission Report (or War Report) contains the official and classified papers of the events leading up to loss of the East-Pakistan and the 1971 war with India.", " Initially, there were 12 copies of the report prepared by the Chief Justice Hamoodur Rahman; all over destroyed except one.", " That single report was handed over to Government, which forbade its publication at the time.", " The report was leaked eventually by the Indian and the Pakistani newspapers, \"Dawn\", drawing the attention of the public to its front pages in 2000.", " An editorial entitled, \"\"Gen Agha Mohammad Yahya Khan - 4\"\" written by Ardeshir Cowasjee on the basis of the Hamoodur Rahman Commission Report, demonstrated that \"three men principally (had been) responsible for the loss, at the end of 1971, of half of Jinnah's Pakistan\u2014 end of story.\""]
+                  ],
+                  [
+                    "German Council of Economic Experts",
+                    ["The German Council of Economic Experts or Sachverst\u00e4ndigenrat zur Begutachtung der gesamtwirtschaftlichen Entwicklung is a group of economists set up in 1963 to evaluate economic policies of the German government.", " Every year the Council prepares an annual report which is published before or by November 15.", " The federal government has to publish its comments and conclusions within eight weeks of the publication of the annual report.", " In the media, the council is often referred to as the Five Sages of Economy (\"F\u00fcnf Wirtschaftsweisen\"), or the \"wise men\"."]
+                  ],
+                  [
+                    "Robert Gersony",
+                    ["Robert Gersony is an American consultant known for his reports on conflict-affected countries, in particular in Africa.", " His most famous work, the 1994 \"Gersony Report\", was never actually finished.", " The 'Gersony Report' was suppressed by the United Nations, who had originally commissioned it, because it had reached the politically embarrassing conclusion that the Rwanda Patriotic Front, which had taken control of the country after the Rwandan Genocide, was carrying out politically motivated mass killing.", " \"The Anguish of Northern Uganda\", a report commissioned by the US Embassy in Kampala, is arguably the most cited source on the Lord's Resistance Army insurgency."]
+                  ],
+                  [
+                    "The State of the World's Children",
+                    ["The State of the World's Children is an annual report published by the United Nations Children's Emergency Fund (UNICEF).", " It is the flagship publication of the organization.", " The first report was published in 1980, having been introduced by James P. Grant (the executive director of UNICEF at the time).", " Peter Adamson was the author of the report for 15 years.", " The publication of the 1982\u20131983 \"The State of the World's Children\" report marked the start of the child survival revolution."]
+                  ],
+                  [
+                    "Jimmy Reid Foundation",
+                    ["The Jimmy Reid Foundation is a left-wing think tank and advocacy group operating in Scotland.", " It was established in memory of Jimmy Reid, a well-known trade union activist, by the Editorial Board of the Scottish Left Review.", " It was officially launched on the first anniversary of Reid's death on 10 August 2011, with its activities focusing primarily upon the publication and dissemination of policy reports and an annual lecture (of which Alex Salmond, Len McCluskey and Nicola Sturgeon have been the first to deliver).", " The Foundation is run by a Project Board, a Director and Convenor, with an array of patrons including the likes of Alex Ferguson and Aamer Anwar."]
+                  ],
+                  [
+                    "Shas Pollak",
+                    ["Shas Pollak were Jewish mnemonists who, according to the 1917 report of George Stratton in the \"Psychological Review\", memorized the exact layout of words in more than 5,000 pages of the 12 books of the standard edition of the Babylonian Talmud.", " Stratton's report consists of accounts of and comments on testimonials of three eyewitnesses.", " Two of the eyewitnesses stated that the memorizing was related to the Talmud part, printed in the centers of the pages, and not the surrounding commentary."]
+                  ],
+                  [
+                    "Thomas Reid",
+                    ["Thomas Reid FRSE ( ; 26 April 1710 \u2013 7 October 1796) was a religiously trained Scottish philosopher, a contemporary of David Hume as well as \"Hume's earliest and fiercest critic\".", " He was the founder of the Scottish School of Common Sense and played an integral role in the Scottish Enlightenment.", " The early part of his life was spent in Aberdeen and he graduated from the University of Aberdeen.", " He began his career as a Minister of the Church of Scotland but ceased to be a Minister (or called 'Reverend') when he was given a professorship at King's College, Aberdeen in 1752.", " He obtained his doctorate and wrote \"An Inquiry Into the Human Mind on the Principles of Common Sense\" (published in 1764).", " He and his colleagues founded the 'Aberdeen Philosophical Society' which was popularly known as the 'Wise Club' (a literary-philosophical association).", " Shortly after the publication of his first book, he was given the prestigious Professorship of Moral Philosophy at the University of Glasgow when he was called to replace Adam Smith.", " He resigned from this position in 1781, after which he prepared his university lectures for publication in two books: \"Essays on the Intellectual Powers of Man\" (1785) and \"Essays on the Active Powers of the Human Mind\" (1788).", " Reid was buried at Blackfriars Church in the grounds of Glasgow College and when the university moved to Gilmorehill in the west of Glasgow, his tombstone was inserted in the main building.", " See separate article on Thomas Reid's tombstone."]
+                  ]
+                ]
+              },
+              "output": {
+                "answer": "The Daily Beast",
+                "sp": [
+                  ["The Reid Report", 1],
+                  ["Joy-Ann Reid", 1]
+                ]
+              }
+            },
+            {
+              "input": {
+                "question": "What is the population of the town the boy from Boneland lives in ?",
+                "context": [
+                  [
+                    "Greta, New South Wales",
+                    ["Greta is a suburb of the Cessnock and Maitland local government areas in the Hunter Region of New South Wales, Australia.", " Most of the population lives in the town of the same name, located in the north of the suburb, which is bisected by the New England Highway.", " At the 2011 census the town had a population of 2,483.", " It is largely a commuter town located midway between Cessnock, Singleton and Maitland.", " The town is linked to nearby Branxton especially during community events.", " Greta is close to major grape-growing areas of the Hunter Region."]
+                  ],
+                  [
+                    "Boy Meets Boy (novel)",
+                    ["Boy Meets Boy is a young adult novel by David Levithan, published in 2003.", " It is set in a gay-friendly small town in America, and describes a few weeks in the lives of a group of high school students.", " As the title suggests, the central story follows the standard romantic plotline usually known as \"boy meets girl, boy loses girl, boy gets girl\" except that the main characters are both boys, the narrator Paul and newcomer Noah.", " The novel won a Lambda Literary Award."]
+                  ],
+                  [
+                    "Boneland",
+                    ["Boneland is a 2012 novel by Alan Garner, a sequel to \"The Weirdstone of Brisingamen\" and \"The Moon of Gomrath\".", " The boy Colin from the earlier novels is now an adult, still living near the top of Alderley Edge but now a Professor working at the nearby Jodrell Bank Observatory.", " His solitary home is a kit-built hut (\"A Bergli\") in a quarry.", " He has a form of amnesia which means he remembers nothing from before the age of 13, including his twin sister and his childhood adventures.", " He visits a psychotherapist and the gradual uncovering of his past forms the main story."]
+                  ],
+                  [
+                    "Jim the Boy",
+                    ["Jim the Boy is a coming-of-age novel by Tony Earley, published by Little, Brown and Co. in 2000.", " It details a year in the life of Jim Glass, who lives, with his mother and three uncles, in the small fictional town of Aliceville, North Carolina.", " It is about a boy in a rural town who never really knew how vast the world actually was or how many people there were."]
+                  ],
+                  [
+                    "Igbara-oke",
+                    ["Igbara-Oke, popularly referred to as 'Nodal Town' is the headquarters of Ifedore Local Government Council.", " The total population figure for the local government area was 176,372 as at 2006 (National Population Commission, 2009).", " Igbara-Oke is a Yoruba town and the inhabitants are largely engaged in Agriculture.", " The first Primary School in Akure Kingdom was established in Igbara-Oke in 1935.", " It is St Paul's Anglican Primary School attached to the St. Paul's Anglican Church a landmark [established in 1884]that established the 'First Akure Company of the Boy's Brigade'.", " Anglican Grammar School was the first Secondary School in Ifedore Local Government Area and it was established in 1958 (NPC,2005).", " Igbara-Oke is the town of Chief August Adebayo; a seasoned Public Administrator and former Head of Service and Secretary to the Western State government of Nigeria between 1973 and 1975; and the town of Professor Julius Olujimi, the first Professor of Urban and Regional Planning in Ondo State, Nigeria."]
+                  ],
+                  [
+                    "The Flight of Pony Baker",
+                    ["The Flight of Pony Baker is a novel for children, one of the many stories written by William Dean Howells.", " It was published by Harper and Brothers in 1902 in New York, New York.", " It tells the story of a young boy named Pony Baker who, throughout the book, attempts to run away from his home where he lives with his mother, father, and five sisters.", " The setting of the story is \"fifty years ago\" in the Boy's Town of Ohio, the state where Howells was born and raised."]
+                  ],
+                  [
+                    "Alderley Edge",
+                    ["Alderley Edge is a village and civil parish in Cheshire, England.", " In 2011, it had a population of 4,638."]
+                  ],
+                  [
+                    "Waltham Forest Town Hall",
+                    ["Waltham Forest Town Hall (formerly Walthamstow Town Hall) is a Town Hall located in Walthamstow, East London.", " The building is of stripped classical 20th-century architecture.", " Walthamstow Town Hall was designed and built by Philip Dalton Hepworth in 1941.", " The Town Hall is made of Portland stone and influenced by Swedish buildings of the interwar period.", " Although it now has Grade II Listed Building status, it's not frozen in time.", " It plays an important role for the population of the borough.", " The assembly rooms on the sides have hosted concerts by notable artists such as Placido Domingo and Yehudi Menuhin.", " Beneath the coat of arms foundation stone (laid in 1983) there is a time capsule of plans and keepsakes, so in generations to come people can have an insight into the lives of people in the borough before war."]
+                  ],
+                  [
+                    "SpongeBob SquarePants: Legend of the Lost Spatula",
+                    ["SpongeBob SquarePants: Legend of the Lost Spatula is a platform action video game developed by Vicarious Visions and published by THQ for the Game Boy Color handheld video game console.", " The game was released in the United States on March 14, 2001, and in Europe on May 4, 2001.", " The game's story centers on SpongeBob SquarePants, a sea sponge who lives in the undersea town of Bikini Bottom and works for Mr. Krabs as the fry cook of the Krusty Krab fast food restaurant.", " SpongeBob is destined to become the ocean's greatest fry cook, and must embark on a quest to retrieved a \"golden spatula\" from the Flying Dutchman, a pirate ghost.", " The game features platforming-style gameplay, as well as many characters from the television series.", " This is the only 8-bit SpongeBob game and the only SpongeBob video game on the Game Boy Color.", " A sequel, was released in November 2001 for the PlayStation and Game Boy Advance."]
+                  ],
+                  [
+                    "General Zaragoza, Nuevo Le\u00f3n",
+                    ["General Zaragoza is a municipality and town of the northeastern Mexican state of Nuevo Le\u00f3n.", " It is located in the south-eastern part of the state.", " The town is at .", " The municipality has a total area of 508 square miles (1,315\u00a0km) and had a population of 5,942 in 2010.", " Most of the population lives in the town of Zaragoza.", " The elevation of Zaragoza is 4,520 feet (1,379 mts).", " Zaragoza is bordered by Aramberri, on the south and east by Hidalgo, Tamaulipas, and on the west by Doctor Arroyo."]
+                  ]
+                ]
+              },
+              "output": {
+                "answer": "4,638",
+                "sp": [
+                  ["Boneland", 1],
+                  ["Alderley Edge", 1]
+                ]
+              }
+            },
+            {
+              "input": {
+                "question": "Name the Russian ice dancer who currently represents Spain and is partnered with Sara Hurtado from Spain and whose former partner was Ksenia Monko?",
+                "context": [
+                  [
+                    "Ksenia Monko",
+                    ["Ksenia Ivanovna Monko (Russian: \u041a\u0441\u0435\u043d\u0438\u044f \u0418\u0432\u0430\u043d\u043e\u0432\u043d\u0430 \u041c\u043e\u043d\u044c\u043a\u043e ; born 8 February 1992) is a former competitive ice dancer for Russia.", " Alongside Kirill Khaliavin, she is the 2011 World Junior champion, a two-time (2009\u201310, 2010\u201311) Junior Grand Prix Final champion, and the 2015 Russian national silver medalist."]
+                  ],
+                  [
+                    "Ekaterina Riazanova",
+                    ["Ekaterina Vladimirovna Riazanova (Russian: \u0415\u043a\u0430\u0442\u0435\u0440\u0438\u043d\u0430 \u0412\u043b\u0430\u0434\u0438\u043c\u0438\u0440\u043e\u0432\u043d\u0430 \u0420\u044f\u0437\u0430\u043d\u043e\u0432\u0430 , born 6 April 1991) is a Russian ice dancer.", " With former partner Ilia Tkachenko, she is the 2010 Troph\u00e9e Eric Bompard silver medalist, the 2012 Skate Canada bronze medalist, and a three-time Russian national medalist."]
+                  ],
+                  [
+                    "Kirill Minov",
+                    ["Kirill Andreyevich Minov (Russian: \u041a\u0438\u0440\u0438\u043b\u043b \u0410\u043d\u0434\u0440\u0435\u0435\u0432\u0438\u0447 \u041c\u0438\u043d\u043e\u0432 ; born January 2, 1993) is a Russian ice dancer who currently represents South Korea with partner Rebeka Kim, he is the 2016 South Korean national champion and placed sixth at the 2014 World Junior Championships."]
+                  ],
+                  [
+                    "Sara Hurtado",
+                    ["Sara Hurtado (born 3 November 1992) is a Spanish ice dancer who skates with Kirill Khaliavin.", " With former partner Adri\u00e0 D\u00edaz, she won four senior international medals.", " Hurtado and Diaz were the first dance team to represent Spain in ISU competition and the first to qualify for the Olympics.", " Hurtado is a six-time Spanish national champion, five times with D\u00edaz and once with Khaliavin."]
+                  ],
+                  [
+                    "Artem Kudashev",
+                    ["Artem Viktorovich Kudashev (born 16 June 1990) is a Russian ice dancer.", " With former partner Marina Antipova, he is a three-time ISU Junior Grand Prix silver medalist and the 2009 Russian junior bronze medalist.", " In 2011, he teamed up with Yana Verner."]
+                  ],
+                  [
+                    "Anna Yanovskaya",
+                    ["Anna Sviatoslavovna Yanovskaya (Russian: \u0410\u043d\u043d\u0430 \u0421\u0432\u044f\u0442\u043e\u0441\u043b\u0430\u0432\u043e\u0432\u043d\u0430 \u042f\u043d\u043e\u0432\u0441\u043a\u0430\u044f ; born 23 November 1996) is a Russian ice dancer.", " With former partner Sergey Mozgov, she is the 2015 World Junior champion, two-time (2013, 2014) JGP Final champion, the 2012 Youth Olympics champion, the 2014 World Junior silver medalist, and the 2015 Russian junior national champion."]
+                  ],
+                  [
+                    "Kirill Khaliavin",
+                    ["Kirill Leonidovich Khaliavin (Russian: \u041a\u0438\u0440\u0438\u043b\u043b \u041b\u0435\u043e\u043d\u0438\u0434\u043e\u0432\u0438\u0447 \u0425\u0430\u043b\u044f\u0432\u0438\u043d ; born 21 November 1990) is a Russian ice dancer who currently represents Spain.", " With former partner Ksenia Monko, he is the 2011 World Junior champion, a two-time (2009\u201310, 2010\u201311) Junior Grand Prix Final champion, and the 2015 Russian national silver medalist.", " With current partner Sara Hurtado, he is the 2016 Spanish Champion."]
+                  ],
+                  [
+                    "Sergey Mozgov",
+                    ["Sergey Alexandrovich Mozgov (Russian: \u0421\u0435\u0440\u0433\u0435\u0301\u0439 \u0410\u043b\u0435\u043a\u0441\u0430\u043d\u0434\u0440\u043e\u0432\u0438\u0447 \u041c\u043e\u0437\u0433\u043e\u0432 ; born 10 March 1995) is a Russian ice dancer.", " With former partner Anna Yanovskaya, he is the 2015 World Junior champion, two-time (2013, 2014) JGP Final champion, the 2012 Youth Olympics champion, the 2014 World Junior silver medalist, and the 2015 Russian junior national champion."]
+                  ],
+                  [
+                    "Marina Antipova",
+                    ["Marina Anatolyevna Antipova (born 29 September 1992) is a Russian ice dancer.", " With former partner Artem Kudashev, she is a three-time ISU Junior Grand Prix silver medalist and the 2009 Russian junior bronze medalist."]
+                  ],
+                  [
+                    "Adri\u00e0 D\u00edaz",
+                    ["Adri\u00e0 D\u00edaz (born 17 September 1990) is a Spanish ice dancer who skates with Olivia Smart.", " With former partner Sara Hurtado, he is a four-time Spanish national champion and has won four senior international medals.", " Hurtado and Diaz were the first dance team to represent Spain in ISU competition and the first to qualify for the Olympics."]
+                  ]
+                ]
+              },
+              "output": {
+                "answer": "Kirill Khaliavin",
+                "sp": [
+                  ["Sara Hurtado", 0],
+                  ["Kirill Khaliavin", 0],
+                  ["Kirill Khaliavin", 1]
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "target_native_task_id": 0,
+      "target_node_id": "task_2",
+      "sample_idx": 1,
+      "prompt": "Solve task 2. Once you have its result, call the submit_answers tool once with the result of task 2.\n\nTask 1:\nTo get task_1_input, call the get_input tool with task_index=1 and input_dependencies=[].\nAnswer the question in task_1_input using the provided context.\nOutput the result as task_1_out = {\"result\": {\"answer\": \"<short answer>\", \"sp\": [[\"<title>\", <zero_based_sentence_index>], ...]}}, where \"sp\" is a list of supporting facts, each represented as a pair: article title and the zero-based index of the sentence in the context.\n\nTask 2:\nTo get task_2_input, call the get_input tool with task_index=2 and input_dependencies=[task_1_out], substituting the actual values.\nAnswer the question in task_2_input using the provided context.\nOutput the result as task_2_out = {\"result\": {\"answer\": \"<short answer>\", \"sp\": [[\"<title>\", <zero_based_sentence_index>], ...]}}, where \"sp\" is a list of supporting facts, each represented as a pair: article title and the zero-based index of the sentence in the context.\n",
+      "node_outputs": [
+        {
+          "node_id": "task_1",
+          "task_number": 1,
+          "native_task_id": 69,
+          "native_task_name": "hotpotqa_distractor_5add52715542992200553aa4",
+          "output_value": {
+            "answer": "Christophe Gans",
+            "sp": [
+              ["Rob Schneider", 1],
+              ["Christophe Gans", 0]
+            ]
+          },
+          "comparator": "hotpotqa",
+          "parent_ids": [],
+          "input_value": {
+            "question": "Who specializes in horror movies, Rob Schneider or Christophe Gans?",
+            "context": [
+              [
+                "Crying Freeman (film)",
+                ["Crying Freeman is a 1995 Canadian action film, directed by Christophe Gans, based on the \"Portrait of a Killer\" arc of the best-selling manga of the same name by Kazuo Koike and Ryoichi Ikegami.", " The film was shot in British Columbia in October 1994."]
+              ],
+              [
+                "John Schneider (producer)",
+                ["John Schneider (born April 23, 1962) is an American film, television and multi-media producer and artists' manager based in Los Angeles, California.", " The Pacifica, California native made his first forays into show business when he took on the position of personal manager for his younger brother, comedian and actor Rob Schneider, and subsequently managed the San Francisco area rock band Head On.", " Eventually, John transitioned into producing movies such as \"The Hot Chick\" and \"\", alongside executive producers Adam Sandler and Jack Giarraputo."]
+              ],
+              [
+                "H.P. Lovecraft's: Necronomicon",
+                ["H.P. Lovecraft's: Necronomicon, original title Necronomicon, also called Necronomicon: Book of the Dead or Necronomicon: To Hell and Back is an American anthology horror film released in 1993.", " It was directed by Brian Yuzna, Christophe Gans and Shusuke Kaneko and was written by Gans, Yuzna, Brent V. Friedman, and Kazunori It\u014d.", " The film stars Bruce Payne as Edward De Lapoer, Richard Lynch as Jethro De Lapoer, Jeffrey Combs as H. P. Lovecraft, Belinda Bauer as Nancy Gallmore, and David Warner as Dr. Madden."]
+              ],
+              [
+                "Silent Hill (film)",
+                ["Silent Hill is a 2006 horror film directed by Christophe Gans and written by Roger Avary, Gans, and Nicolas Boukhrief.", " The film is an adaptation of Konami's video game series \"Silent Hill\".", " It stars Radha Mitchell, Sean Bean, Laurie Holden, Deborah Kara Unger, Kim Coates, Tanya Allen, Alice Krige, and Jodelle Ferland."]
+              ],
+              [
+                "Beauty and the Beast (2014 film)",
+                ["Beauty and the Beast (French: La Belle et la B\u00eate ) is a 2014 Franco-German romantic fantasy film based on the traditional fairy tale of the same name by Gabrielle-Suzanne Barbot de Villeneuve.", " Written by Christophe Gans and Sandra Vo-Anh and directed by Gans, the film stars L\u00e9a Seydoux as Belle and Vincent Cassel as the Beast."]
+              ],
+              [
+                "The Apparition",
+                ["The Apparition is a 2012 American supernatural horror film, written and directed by Todd Lincoln, making his directorial debut, and starring Ashley Greene, Sebastian Stan, Tom Felton, Julianna Guill and Rick Gomez.", " The plot follows three college students who, after the death of their friend, must battle a supernatural force they summoned themselves.", " The film was loosely inspired by the Philip experiment conducted in 1972.", " The film was a box office bomb and was cited by critics as one of the worst horror movies of 2012.", " It was also the last Warner Bros.", " Pictures horror film to be released under its own label before resorting to New Line Cinema to release all future horror movies made by Warner Bros."]
+              ],
+              [
+                "Brotherhood of the Wolf",
+                ["Brotherhood of the Wolf (French: Le Pacte des loups ) is a 2001 French historical action horror film directed by Christophe Gans, co-written by Gans and St\u00e9phane Cabel, and starring Samuel Le Bihan, Mark Dacascos, \u00c9milie Dequenne, Monica Bellucci and Vincent Cassel."]
+              ],
+              [
+                "Brian Yuzna",
+                ["Brian Yuzna (born August 30, 1949) is a cult producer, director, and writer, known for \"Honey, I Shrunk the Kids\", \"Bride of Re-Animator\" and \"Beyond Re-Animator\" who has been active within the independent horror genre for over thirty years.", " He is widely known as the producer behind \"Re-Animator\", as well as being the first American filmmaker to adapt a manga into a live-action feature.", " He has helmed several adaptations of the work of H. P. Lovecraft, and has assisted many first time directors, including Stuart Gordon, Christophe Gans and Luis De La Madrid, in getting their projects made."]
+              ],
+              [
+                "Christophe Gans",
+                ["Christophe Gans (born 11 March 1960) is a French film director, producer and screenwriter, who specializes in horror and fantasy movies."]
+              ],
+              [
+                "Rob Schneider",
+                ["Robert Michael Schneider (born October 31, 1963) is an American actor, comedian, screenwriter, and director.", " A stand-up comic and veteran of the NBC sketch comedy series \"Saturday Night Live\", he went on to a successful career in feature films, including starring roles in the comedy films \"\", \"The Hot Chick\", \"The Benchwarmers\", and \"Grown Ups\"."]
+              ]
+            ]
+          },
+          "wrong_inputs": []
+        },
+        {
+          "node_id": "task_2",
+          "task_number": 2,
+          "native_task_id": 0,
+          "native_task_name": "hotpotqa_distractor_5ab65fda55429954757d3269",
+          "output_value": {
+            "answer": "DC Comics",
+            "sp": [
+              ["Jean Loring", 0],
+              ["Atom (Ray Palmer)", 0],
+              ["Atom (Ray Palmer)", 2]
+            ]
+          },
+          "comparator": "hotpotqa",
+          "parent_ids": ["task_1"],
+          "input_value": {
+            "question": "Who published the comic book in which Jean Loring was a supporting character and primary love interest of The Atom (Dr. Ray Palmer) is a fictional superhero appearing in American comic books?",
+            "context": [
+              [
+                "Rumiko Fujikawa",
+                ["Rumiko Fujikawa is a fictional character, a supporting character appearing in American comic books published by Marvel Comics.", " Created by writer Kurt Busiek and artist Sean Chen, the character made her first appearance in \"The Invincible Iron Man\" vol.", " 3 #4 (May 1998).", " A supporting character of Iron Man, she was Tony's primary love interest throughout the duration of the series."]
+              ],
+              [
+                "Jean Loring",
+                ["Jean Loring is a fictional character in comic books published by DC Comics, formerly associated with superhero the Atom for whom she was a supporting character and primary love interest.", " She first appeared in \"Showcase\" #34 (September\u2013October 1961), created by Gardner Fox and Gil Kane.", " The character appeared continually in minor roles until the 2004 storyline \"Identity Crisis\", in which she suffered a mental breakdown and murdered Sue Dibny, wife of the Elongated Man.", " This would later lead Loring to assume the mantle of the supervillain Eclipso."]
+              ],
+              [
+                "Barbara Gordon",
+                ["Barbara Gordon is a fictional superhero appearing in American comic books published by DC Comics, commonly in association with the superhero Batman.", " The character was created by William Dozier, Julius Schwartz, and Carmine Infantino.", " At the request of the producers of the 1960s \"Batman\" television series, DC editor Schwartz called for a new female counterpart to the superhero Batman that could be introduced into publication and the third season of the show simultaneously.", " The character subsequently made her first comic book appearance as Batgirl in \"Detective Comics\" #359, titled \"The Million Dollar Debut of Batgirl!\"", " (January 1967), by writer Gardner Fox and artist Carmine Infantino."]
+              ],
+              [
+                "Lois Lane",
+                ["Lois Lane is a fictional character appearing in American comic books published by DC Comics.", " Created by writer Jerry Siegel and artist Joe Shuster, she first appeared in \"Action Comics\" #1 (June 1938).", " Lois is a reporter for the Metropolis newspaper, the \"Daily Planet\", an award-winning journalist and the primary love interest of the superhero Superman."]
+              ],
+              [
+                "Atom (Ray Palmer)",
+                ["The Atom (Dr. Ray Palmer) is a fictional superhero appearing in American comic books published by DC Comics.", " The character was created by editor and co-plotter Julius Schwartz, writer Gardner Fox and penciler Gil Kane.", " The Atom was one of the first superheroes of the Silver Age of comic books and debuted in \"Showcase\" #34 (October 1961)."]
+              ],
+              [
+                "Snapper Carr",
+                ["Lucas \"Snapper\" Carr is a fictional character appearing in American comic books published by DC Comics.", " The character, whose fictional nickname is almost always used by other characters in favor of his given name, was created by Gardner Fox (writer) and Mike Sekowsky (penciller), and made his first appearance in \"The Brave and the Bold\" in February 1960.", " From 1960 to 1969, Snapper Carr appeared as a supporting character to the Justice League of America, a superhero team.", " The character occasionally appeared in comics featuring the Justice League from 1969 to 1989, when the \"Invasion!", "\" limited-series comic book gave him superpowers.", " He was associated with a new superhero team, The Blasters, in various comics until 1993, when he lost his powers and became a main character in the \"Hourman\" comic book.", " After the cancellation of \"Hourman\" in April 2001, he became a main character in the \"Young Justice\" comic book beginning in December 2001.", " \"Young Justice\" was cancelled in May 2003, and he became associated with the governmental organization Checkmate, a role revealed when the character played a small but important role in the 2007-2008 limited series comic book \"52 Aftermath: The Four Horsemen\".", " The character made major appearances in \"Final Crisis: Resist\" in December 2008 and \"Justice League of America 80-Page Giant\" in November 2009."]
+              ],
+              [
+                "Spider-Man",
+                ["Spider-Man is a fictional superhero appearing in American comic books published by Marvel Comics.", " The character was created by writer-editor Stan Lee and writer-artist Steve Ditko, and first appeared in the anthology comic book \"Amazing Fantasy\" #15 (August 1962) in the Silver Age of Comic Books.", " Lee and Ditko conceived the character as an orphan being raised by his Aunt May and Uncle Ben in New York City after his parents Richard and Mary Parker were killed in a plane crash, and as a teenager, having to deal with the normal struggles of adolescence in addition to those of a costumed crime-fighter.", " Spider-Man's creators gave him super strength and agility, the ability to cling to most surfaces, shoot spider-webs using wrist-mounted devices of his own invention, which he calls \"web-shooters\", and react to danger quickly with his \"spider-sense\", enabling him to combat his foes."]
+              ],
+              [
+                "Superman",
+                ["Superman is a fictional superhero appearing in American comic books published by DC Comics.", " The character was created by writer Jerry Siegel and artist Joe Shuster, high school students living in Cleveland, Ohio, in 1933.", " They sold Superman to Detective Comics, the future DC Comics, in 1938.", " Superman debuted in \"Action Comics\" #1 (cover-dated June 1938) and subsequently appeared in various radio serials, newspaper strips, television programs, films, and video games.", " With this success, Superman helped to create the superhero archetype and establish its primacy within the American comic book.", " The character is also referred to by such epithets as the Big Blue Boy Scout, the Man of Steel, the Man of Tomorrow, and the Last Son of Krypton."]
+              ],
+              [
+                "Nova (Richard Rider)",
+                ["Nova (Richard Rider) is a fictional superhero appearing in American comic books published by Marvel Comics.", " The character appeared historically as the star of his own series, and at other times, as a supporting character in team books such as \"The New Warriors\".", " He is a member of the intergalactic police force known as the Nova Corps, for which he gained superhuman abilities including enhanced strength, flight and resistance to injury."]
+              ],
+              [
+                "Valkyrie (Marvel Comics)",
+                ["Valkyrie is a fictional superhero appearing in American comic books published by Marvel Comics.", " The character was created by Roy Thomas and John Buscema, based on the Norse mythological figure Brynhildr.", " The character first appeared in \"The Avengers\" #83 (December 1970) and has become a mainstay of the superhero team known as the Defenders.", " An Asgardian by birth, Valkyrie, also known by her real name, Brunnhilde, was selected by Odin to lead the Valkyrior.", " Among her other aliases are Barbara Denton-Norriss, Samantha Parrington, Sian Bowen, and Annabelle Riggs who were all host bodies to the spirit of Brunnhilde.", " Samantha Parrington, a previous host of Brunnhilde, later received Valkyrie's powers and became a member of the Defenders herself.", " An ally and one-time love interest of Thor, she was ranked 30th in IGN's list of \"The Top 50 Avengers\", and 65th in \"Comics Buyer's Guide's\" \"100 Sexiest Women in Comics\" list."]
+              ]
+            ]
+          },
+          "wrong_inputs": [
+            {
+              "input": {
+                "question": "By whom is employed now Sean McDonough who used to be a broadcaster partner of Peter Joseph Cronan, a former American football linebacker in the National Football League (NFL) for the Washington Redskins and the Seattle Seahawks?",
+                "context": [
+                  [
+                    "Tony Woods (American football)",
+                    ["Stanley Anthony Woods (born October 11, 1965) is a former professional American football linebacker and defensive end in the National Football League (NFL) who played for the Seattle Seahawks from 1987 to 1992, as well as the Los Angeles Rams and the Washington Redskins.", " He played college football at the University of Pittsburgh."]
+                  ],
+                  [
+                    "Fred Hageman",
+                    ["Fred John Hageman (born June 30, 1937 in Bunkie, Louisiana) is a former American football linebacker in the National Football League for the Washington Redskins.", " He played college football at the University of Arkansas and University of Kansas, and was drafted in the 2nd round in 1959 by the Oakland Raiders but did not report and returned to Kansas to finish his undergraduate degree and play out his senior season where he was a 2 time All Big 8 selection as a center and middle linebacker.", " He was a Tri-Captain and played in 4 post season games including the College All-Star game with numerous All Americans.", " Was drafted in the 7th round of the 1960 NFL Draft by the New York Giants and was immediately traded to Washington for cash and a high draft pick.", " He was the \"Tribe's\" defensive leader and starting middle linebacker upon reporting to camp.", " He was a runner-up for Rookie of the Year as a middle linebacker and played more minutes than any other player in the NFL in 1961.", " After his first stellar season, he was moved to starting Center where he played at an elite level.", " He was traded to the Chicago Bears in 1965, where he was injured in a pre-season game.", " Although urged to return by many, Fred returned to Kansas and earned his master's degree in Education.", " He went on to a very successful business career.", " The \"gentle giant\" at a huge 6 foot 5 and 255 pounds of solid muscle with world class speed, Fred was named as Kansas University's \"Center of the Century\" and was named to its first team \"All-Time KU Football Team\" along with the likes of Gayle Sayers, John Hadl and other NFL greats.", " Known as \"Pappy\" to many, he led KU's team, to a #2 Ranking and a Big 8 Championship in 1960.", " Some believe the teams he led in 1959 and 1960, along with John Hadl, were the best in KU's history.", " Fred was enshrined in the Batesville, Arkansas Area Sports Hall of Fame in 1992.", " He was the first All-State Athlete at Batesville, H.S."]
+                  ],
+                  [
+                    "Kevin Turner (linebacker)",
+                    ["Kevin Ray Turner (born February 5, 1958 in Fremont, California) is a former American football linebacker in the National Football League for the New York Giants, Washington Redskins, Seattle Seahawks, and the Cleveland Browns.", " He played college football at the University of the Pacific."]
+                  ],
+                  [
+                    "Joe Tuipala",
+                    ["Joseph Lafaele Tuipala (born September 13, 1976) is a former American football linebacker.", " He is the nephew of former New England Patriots running back Mosi Tatupu, and first cousin of Seattle Seahawks linebacker Lofa Tatupu.", " He played two seasons in the National Football League, with the Jacksonville Jaguars.", " He was also off-season member on New Orleans Saints and Washington Redskins roster, including assignments to various NFL Europe teams."]
+                  ],
+                  [
+                    "Shaun Alexander",
+                    ["Shaun Edward Alexander (born August 30, 1977) is a former American football running back who played for the Seattle Seahawks and Washington Redskins of the National Football League (NFL).", " He played college football for the University of Alabama, and was drafted by the Seahawks 19th overall in the 2000 NFL Draft.", " In May 2011, he was inducted into the Alabama Sports Hall of Fame.", " Alexander set numerous NFL and Seattle Seahawks' franchise records, and was named the NFL MVP in 2005.", " He was also named to the NFL's 2000 All-Decade team."]
+                  ],
+                  [
+                    "Rod Stephens",
+                    ["Rodrequis La'Vant Stephens (born June 14, 1966 in Atlanta, Georgia) is a former American football linebacker in the National Football League for the Seattle Seahawks and the Washington Redskins.", " He played college football for the Georgia Tech Yellow Jackets."]
+                  ],
+                  [
+                    "Lofa Tatupu",
+                    ["Mosiula Mea'alofa \"Lofa\" Tatupu (born November 15, 1982) is a former American football linebacker who played six seasons in the National Football League (NFL).", " He was an assistant linebackers coach with the Seattle Seahawks.", " He played college football for the University of Southern California (USC).", " Tatupu was drafted by the Seattle Seahawks in the second round of the 2005 NFL Draft."]
+                  ],
+                  [
+                    "Pete Wysocki",
+                    ["Peter Joseph Wysocki (October 3, 1948 \u2013 June 14, 2003) was an American football linebacker who played his entire six-year career with the Washington Redskins from 1975 to 1980 in the National Football League (NFL).", " Wysocki previously played four seasons in the Canadian Football League (CFL) for the Hamilton Tiger-Cats, Toronto Argonauts and Saskatchewan Roughriders."]
+                  ],
+                  [
+                    "Sean McDonough",
+                    ["Sean McDonough (born May 13, 1962) is an American sportscaster, currently employed by ESPN."]
+                  ],
+                  [
+                    "Peter Cronan",
+                    ["Peter Joseph Cronan (born January 13, 1955) is a former American football linebacker in the National Football League (NFL) for the Washington Redskins and the Seattle Seahawks.", " He played college football at Boston College.", " He has been the color commentator on the Boston College radio broadcasts since 1988.", " His broadcast partners have included, Gil Santos, Dale Arnold, Dick Lutsk, Sean McDonough, Sean Grande, John Rooke, and his current partner Jon Meterparel."]
+                  ]
+                ]
+              },
+              "output": {
+                "answer": "ESPN",
+                "sp": [
+                  ["Peter Cronan", 0],
+                  ["Peter Cronan", 3],
+                  ["Sean McDonough", 0]
+                ]
+              }
+            },
+            {
+              "input": {
+                "question": "The book in which the film \"All Quiet on the Western Front\" is based was written by an author who was born in what year?",
+                "context": [
+                  [
+                    "So Quiet on the Canine Front",
+                    ["So Quiet on the Canine Front is a 1930 American comedy short film, from Metro-Goldwyn-Mayer, that parodies Universal Pictures' celebrated anti-war drama \"All Quiet on the Western Front\", the winner, on November 5, 1930, at the 3rd Academy Awards, of the Award for Best Picture (referenced at the time as the Award for Outstanding Production)."]
+                  ],
+                  [
+                    "All Quiet on the Western Front (1930 film)",
+                    ["All Quiet on the Western Front is a 1930 American epic Pre-Code war film based on the Erich Maria Remarque novel of the same name.", " It was directed by Lewis Milestone, and stars Louis Wolheim, Lew Ayres, John Wray, Arnold Lucy and Ben Alexander."]
+                  ],
+                  [
+                    "Western Front (Russian Empire)",
+                    ["The Western Front (Russian: \u0417\u0430\u043f\u0430\u0434\u043d\u044b\u0439 \u0444\u0440\u043e\u043d\u0442 ) was an army group in the armed forces of the Russian Empire during the First World War.", " It was established in August 1915 when the Northwestern Front was split into the Northern Front and Western Front, and was disbanded in 1918.", " From the time of its formation until the final year of its existence, the Western Front's field headquarters was in Smolensk, but it was later moved to Minsk."]
+                  ],
+                  [
+                    "Not So Quiet",
+                    ["Not So Quiet is a 1930 animated short film produced by Walter Lantz, and stars Oswald the Lucky Rabbit.", " The title is a parody of \"All Quiet on the Western Front\", an Academy Award-winning Universal film released in the same year."]
+                  ],
+                  [
+                    "Not So Quiet on the Western Front (film)",
+                    ["Not So Quiet on the Western Front is a 1930 British comedy film directed by Monty Banks and starring Leslie Fuller, Mona Goya and Wilfred Temple.", " It was made by British International Pictures.", " Its title is a reference to \"All Quiet on the Western Front\"."]
+                  ],
+                  [
+                    "Erich Maria Remarque",
+                    ["Erich Maria Remarque (born Erich Paul Remark; 22 June 1898 \u2013 25 September 1970) was a German"]
+                  ],
+                  [
+                    "All Quiet on the Western Front (1979 film)",
+                    ["All Quiet on the Western Front is a television film produced by ITC Entertainment, released on November 14, 1979, starring Richard Thomas as Paul B\u00e4umer, and Ernest Borgnine as Katczinsky.", " It is based on the book of the same name by Erich Maria Remarque."]
+                  ],
+                  [
+                    "The Road Back",
+                    ["The Road Back (German: \"Der Weg zur\u00fcck\" ) is a novel by German author Erich Maria Remarque, commonly regarded as a sequel to his 1929 novel \"All Quiet on the Western Front\".", " It was first serialized in the German newspaper \"Vossische Zeitung\" between December 1930 and January 1931, and published in book form in April 1931."]
+                  ],
+                  [
+                    "Arch of Triumph (1984 film)",
+                    ["Arch of Triumph is a 1984 British television film by Harlech Television.", " It is based on the novel \"Arch of Triumph\" by Erich Maria Remarque, author of \"All Quiet on the Western Front\".", " The novel was previously adapted in 1948 for a film of the same name with Ingrid Bergman and Charles Boyer.", " It was released on 19 December 1984 in the UK, and on 29 May 1985 in the US."]
+                  ],
+                  [
+                    "All Quiet on the Western Front",
+                    ["All Quiet on the Western Front (German: \"Im Westen nichts Neues\" , 'In the West Nothing New' ) is a novel by Erich Maria Remarque, a German veteran of World War I.", " The book describes the German soldiers' extreme physical and mental stress during the war, and the detachment from civilian life felt by many of these soldiers upon returning home from the front."]
+                  ]
+                ]
+              },
+              "output": {
+                "answer": "1898",
+                "sp": [
+                  ["All Quiet on the Western Front (1930 film)", 0],
+                  ["Erich Maria Remarque", 0]
+                ]
+              }
+            },
+            {
+              "input": {
+                "question": "Pete Zedlacher is a comedian who has been to the location that is how far from the north pole?",
+                "context": [
+                  [
+                    "North Pole",
+                    ["The North Pole, also known as the Geographic North Pole or Terrestrial North Pole, is (subject to the caveats explained below) defined as the point in the Northern Hemisphere where the Earth's axis of rotation meets its surface."]
+                  ],
+                  [
+                    "Pete Zedlacher",
+                    ["Pete Zedlacher is a Canadian stand-up comedian, actor and television writer.", " Originally from Wawa, Ontario, he has appeared at Just for Laughs and the Halifax Comedy Festival, and won the 2006 Canadian Comedy Award for Best Male Stand-Up.", " He has also performed for the Canadian Forces on several Canadian Forces Show Tours, entertaining the troops in such places as Alert, Nunavut, the Persian Gulf and Kandahar, Afghanistan.", " As an actor, he has appeared in the movies \"\" and \"Survival of the Dead\" and on TV in \"The Jon Dore Television Show\"."]
+                  ],
+                  [
+                    "S. A. Andr\u00e9e's Arctic Balloon Expedition of 1897",
+                    ["S. A. Andr\u00e9e's Arctic balloon expedition of 1897 was an effort to reach the North Pole in which all three expedition members perished.", " S.\u00a0A.\u00a0Andr\u00e9e (1854\u201397), the first Swedish balloonist, proposed a voyage by hydrogen balloon from Svalbard to either Russia or Canada, which was to pass, with luck, straight over the North Pole on the way.", " The scheme was received with patriotic enthusiasm in Sweden, a northern nation that had fallen behind in the race for the North Pole."]
+                  ],
+                  [
+                    "Alert, Nunavut",
+                    ["Alert, in the Qikiqtaaluk Region, Nunavut, Canada, is the northernmost permanently inhabited place in the world, at latitude 82\u00b030'05\" north, 817 km from the North Pole.", " The entire population of Baffin, Unorganized, the Statistics Canada name for Qikiqtaaluk, is located here.", " As of the 2016 census the population was reported as 62, an increase of 1,140% over the 2011 census.", " It takes its name from HMS \"Alert\", which wintered 10 km east of the present station, off what is now Cape Sheridan, in 1875\u20131876."]
+                  ],
+                  [
+                    "Santa Claus House",
+                    ["The Santa Claus House is a Christmas-themed retail store in North Pole, Alaska.", " It was founded as a trading post alongside the Richardson Highway in 1952 by Con and Nellie Miller, shortly after North Pole itself was founded by real estate developer Everett Dahl.", " The Santa Claus House served as North Pole's post office from its inception through the early 1970s.", " Around that same time, the business was relocated coincidental with the relocation of the Richardson Highway through North Pole.", " Ownership and management was passed down to sons Terry (prior to his untimely death) and Mike, who also hold the distinction of being the only brother pair who both served as president of a state senate in the United States.", " Santa Claus House is known for the world's largest Santa statue and its \"Letters from Santa\"."]
+                  ],
+                  [
+                    "Longitude",
+                    ["Longitude ( or , Australian and British also ), is a geographic coordinate that specifies the east-west position of a point on the Earth's surface.", " It is an angular measurement, usually expressed in degrees and denoted by the Greek letter lambda (\u03bb).", " Meridians (lines running from the North Pole to the South Pole) connect points with the same longitude.", " By convention, one of these, the Prime Meridian, which passes through the Royal Observatory, Greenwich, England, was allocated the position of zero degrees longitude.", " The longitude of other places is measured as the angle east or west from the Prime Meridian, ranging from 0\u00b0 at the Prime Meridian to +180\u00b0 eastward and \u2212180\u00b0 westward.", " Specifically, it is the angle between a plane containing the Prime Meridian and a plane containing the North Pole, South Pole and the location in question.", " (This forms a right-handed coordinate system with the z axis (right hand thumb) pointing from the Earth's center toward the North Pole and the x axis (right hand index finger) extending from Earth's center through the equator at the Prime Meridian.)"]
+                  ],
+                  [
+                    "Road to the North Pole",
+                    ["\"Road to the North Pole\" is the eighth episode of the ninth season of the animated comedy series \"Family Guy\".", " Directed by Greg Colton and co-written by Chris Sheridan and Danny Smith, the episode originally aired on Fox in the United States on December\u00a012,\u00a02010.", " In \"Road to the North Pole\", two of the show's main characters, Stewie and Brian, both voiced by series creator Seth MacFarlane, go on an adventure to the North Pole because Stewie wants to kill Santa Claus.", " They eventually discover a dreary, polluting factory full of disease-ridden elves and carnivorous, feral reindeer, along with a sickly, exhausted Santa who begs to be killed.", " Stewie and Brian take pity on him, however, and decide to fulfill Christmas by delivering gifts to the entire globe, albeit unsuccessfully."]
+                  ],
+                  [
+                    "Open Polar Sea",
+                    ["The Open Polar Sea was a hypothesized ice-free ocean surrounding the North Pole.", " This unproven (and eventually disproved) theory was once so widely believed that many exploring expeditions used it as justification for attempts to reach the North Pole by sea, or to find a navigable sea route between Europe and the Pacific across the North Pole."]
+                  ],
+                  [
+                    "Marek Kami\u0144ski",
+                    ["Marek Kami\u0144ski (born 24 March 1964 in Gda\u0144sk) \u2013 Polish Polar explorer, author, entrepreneur.", " Kami\u0144ski holds the Guinness World Record for being the first person to walk to both the North Pole and the South Pole, solo and unsupported, even though it appears that Wojciech Moskal walked with him to the North Pole on 23 May 1995.", " In the same year, on 27 December 1995, he reached the South Pole alone.", " He is also famous for the 2004 Together to the Pole Expedition to both Poles in a single year with disabled teenager Jan Mela, with Wojciech Ostrowski and Wojciech Moskal (North Pole)."]
+                  ],
+                  [
+                    "Matthew Henson Residence",
+                    ["The Matthew Henson Residence is where Matthew Henson, the African American polar explorer, lived from 1929 until his death in 1955.", " Largely forgotten, he was arguably the first man to reach the North Pole in 1909, as he was assigned the task of breaking trail in explorer Robert Peary's expedition.", " That argument is somewhat tenuous, in part because the expedition did not have the means to exactly determine the location of the North Pole and its having reached the North Pole was a matter of declaration."]
+                  ]
+                ]
+              },
+              "output": {
+                "answer": "817 km",
+                "sp": [
+                  ["Pete Zedlacher", 2],
+                  ["Alert, Nunavut", 0]
+                ]
+              }
+            },
+            {
+              "input": {
+                "question": "Which Italian-born French composer, instrumentalist, and dancer produced music for the French opera Th\u00e9s\u00e9e?",
+                "context": [
+                  [
+                    "Jean-Baptiste Lully",
+                    ["Jean-Baptiste Lully (] ; born Giovanni Battista Lulli ] ; 28 November 1632 \u2013 22 March 1687) was an Italian-born French composer, instrumentalist, and dancer who spent most of his life working in the court of Louis XIV of France.", " He is considered a master of the French baroque style.", " Lully disavowed any Italian influence in French music of the period.", " He became a French subject in 1661."]
+                  ],
+                  [
+                    "Jean-Philippe Rameau",
+                    ["Jean-Philippe Rameau (] ; (1683--)25 1683 \u2013 (1764--)12 1764 ) was one of the most important French composers and music theorists of the Baroque era.", " He replaced Jean-Baptiste Lully as the dominant composer of French opera and is also considered the leading French composer for the harpsichord of his time, alongside Fran\u00e7ois Couperin."]
+                  ],
+                  [
+                    "Th\u00e9s\u00e9e (Mondonville)",
+                    ["Th\u00e9s\u00e9e (\"Theseus\") is an opera by the French composer Jean-Joseph de Mondonville, first performed at Fontainebleau on 7 November 1765.", " It takes the form of a \"trag\u00e9die en musique\" in five acts.", " The opera is a new setting of a libretto by Philippe Quinault, originally set by Jean-Baptiste Lully in 1675.", " Mondonville's version was not a success and did not get to enjoy its public premiere at the Paris Opera until 13 January 1767, but audience rejected it calling for the restoration of Lully's original music.", " Mondonville's opera was withdrawn for good after its fourth performance."]
+                  ],
+                  [
+                    "Th\u00e9s\u00e9e",
+                    ["Th\u00e9s\u00e9e (\"Theseus\") is a \"trag\u00e9die en musique\", an early type of French opera, in a prologue and five acts with music by Jean-Baptiste Lully and a libretto by Philippe Quinault based on Ovid's \"Metamorphoses\".", " It was first performed on 11 January 1675 by the Paris Opera for the royal court at the Ch\u00e2teau de Saint-Germain-en-Laye and was first performed in public in April at the Th\u00e9\u00e2tre du Palais-Royal in Paris."]
+                  ],
+                  [
+                    "Nino Frank",
+                    ["Nino Frank (born 27 June 1904 in Barletta, Italy \u2212 Paris, 17 August 1988) was an Italian-born French film critic and writer who was most active in the 1930s and 1940s.", " Frank is best known for being the first film critic to use the term \"film noir\" to refer to 1940s US crime drama films such as \"The Maltese Falcon,\" although research indicates that the term was used in French film reviews and newspaper articles in 1938 and 1939."]
+                  ],
+                  [
+                    "Jules Danilo",
+                    ["Jules Danilo (born 18 May 1995 in Milan, Italy) is an Italian-born French Grand Prix motorcycle racer.", " He has also previously competed in the French 125cc/Moto3 championship\u00a0\u2013 twice finishing as runner-up in the series\u00a0\u2013 and the CEV Moto3 series."]
+                  ],
+                  [
+                    "Pierre Savorgnan de Brazza",
+                    ["Pietro Paolo Savorgnan di Brazz\u00e0, then known as Pierre Paul Fran\u00e7ois Camille Savorgnan de Brazza (26 January 1852 \u2013 14 September 1905), was an Italian-born French explorer.", " With the backing of the Soci\u00e9t\u00e9 de G\u00e9ographie de Paris, he opened up for France entry along the right bank of the Congo that eventually led to French colonies in Central Africa.", " His easy manner and great physical charm, as well as his pacific approach among Africans, were his trademarks.", " Under French colonial rule, the capital of the Republic of the Congo was named Brazzaville after him and the name was retained by the post-colonial rulers."]
+                  ],
+                  [
+                    "Armide (Gluck)",
+                    ["Gluck set the same libretto Philippe Quinault had written for Lully in 1686, based on Torquato Tasso's \"Gerusalemme liberata\" (\"Jerusalem Delivered\").", " Gluck seemed at ease in facing French traditions head-on when he composed \"Armide\".", " Lully and Quinault were the very founders of serious opera in France and \"Armide\" was generally recognized as their masterpiece, so it was a bold move on Gluck's part to write new music to Quinault's words.", " A similar attempt to write a new opera to the libretto of \"Th\u00e9s\u00e9e\" by Jean Joseph de Mondonville in 1765 had ended in disaster, with audiences demanding it be replaced by Lully's original.", " By utilizing \"Armide\", Gluck challenged the long-standing and apparently inviolable ideals of French practice, and in the process he revealed these values capable of renewal through \"modern\" compositional sensitivities.", " Critical response and resultant polemic resulted in one of those grand imbroglios common to French intellectual life.", " Gluck struck a nerve in French sensitivities, and whereas \"Armide\" was not one of his more popular works, it remained a critical touchstone in the French operatic tradition and was warmly praised by Berlioz in his \"Memoirs\".", " Gluck also set a minor fashion for resetting Lully/Quinault operas: Gluck's rival Piccinni followed his example with \"Roland\" in 1778 and \"Atys\" in 1780; in the same year, Philidor produced a new \"Pers\u00e9e\"; and Gossec offered his version of \"Th\u00e9s\u00e9e\" in 1782.", " Gluck himself is said to have been working on an opera based on \"Roland\", but he abandoned it when he heard Piccinni had taken on the same libretto."]
+                  ],
+                  [
+                    "Alfred Rode",
+                    ["Alfred Rode (4 June 1905 \u2013 22 July 1979) was an Italian-born French composer, musician, actor and film director.", " He was born in Torre del Greco as Alfred Spedaliere.", " In 1936 Rode appeared in the British film \"Gypsy Melody\" alongside Lupe Velez, which was a remake of his own 1935 film \"Juanita\".", " Rode was married to the French actress Claudine Dupuis from 1951."]
+                  ],
+                  [
+                    "Urbain Caffi",
+                    ["Urbain Caffi (10 January 1917 \u2013 16 March 1991) was an Italian-born French racing cyclist.", " He won the French national road race title in 1944.", " He also rode in the 1947 and 1948 Tour de France."]
+                  ]
+                ]
+              },
+              "output": {
+                "answer": "Jean-Baptiste Lully",
+                "sp": [
+                  ["Th\u00e9s\u00e9e", 0],
+                  ["Jean-Baptiste Lully", 0]
+                ]
+              }
+            },
+            {
+              "input": {
+                "question": "Ard\u00e8che is a tributary of the river that has a mouth at what body of water?",
+                "context": [
+                  [
+                    "Lignon (Ard\u00e8che)",
+                    ["The Lignon (French: \"le Lignon\" ) is a 20.7 km long river in the Ard\u00e8che \"d\u00e9partement\", southern France.", " Its source is at La Souche, in the \"Parc naturel r\u00e9gional des Monts d'Ard\u00e8che\".", " It flows generally east-northeast.", " It is a right tributary of the Ard\u00e8che into which it flows between Meyras and Pont-de-Labeaume."]
+                  ],
+                  [
+                    "Ard\u00e8che (river)",
+                    ["The Ard\u00e8che (Occitan: \"Ardecha\" ) is a 125 km long river in south-central France, a right-bank tributary of the River Rh\u00f4ne.", " Its source is in the Massif Central, near the village of Astet.", " It flows into the Rh\u00f4ne near Pont-Saint-Esprit, north-west of Orange.", " The river gives its name to the French department of Ard\u00e8che."]
+                  ],
+                  [
+                    "Ahar River",
+                    ["The Ahar River is a tributary of the Berach River (itself a tributary of Banas River, which in turn is a tributary of Chambal river, itself a tributary of Yamuna River, which in turn is the most important tributary of Ganges River).", " The river flows through the Udaipur city and is its larger drainage body.", " The spill water of the famous Lake Pichola and Fateh Sagar Lake of Udaipur district gets into the Ahar river.", " Though ironically, this historically important river is at present functioning as the drainage body of the Udaipur city filled with sewage and garbage.", " It is also the site of 3000 BCE to 1500BCE Chalcolithic archaeological culture Ahar-Banas culture."]
+                  ],
+                  [
+                    "Saint Joe River",
+                    ["The Saint Joe River (sometimes abbreviated St. Joe River) is a 140 mi long tributary of Coeur d'Alene Lake in northern Idaho.", " Beginning at an elevation of 6487 ft in the Northern Bitterroot Range of eastern Shoshone County, it flows generally west through the Saint Joe River Valley and the communities of Avery and Calder.", " Past Calder, it flows into Benewah County and through the town of St. Maries, where it receives its largest tributary, the Saint Maries River.", " It then turns northwest, passing through Heyburn State Park before reaching its mouth just north of the Kootenai County line.", " Much of the river's route through Heyburn State Park is partially flooded due to raised water levels from Post Falls Dam on the Spokane River below Coeur d'Alene Lake.", " With a mouth elevation of 2129 ft , it has been described as the highest navigable river in the world."]
+                  ],
+                  [
+                    "Ibie",
+                    ["The Ibie is a 32.9 km long river in the Ard\u00e8che \"d\u00e9partement\", southeastern France.", " Its source is at Saint-Jean-le-Centenier, 2 km south of the village.", " It flows generally south-southwest, through the northern part of the C\u00f4tes du Vivarais AOC.", " It is a left tributary of the Ard\u00e8che into which it flows at Vallon-Pont-d'Arc, 1.8 km southeast of the village."]
+                  ],
+                  [
+                    "Kem (Yenisei)",
+                    ["Kem (Russian: \u041a\u0435\u043c\u044c ) is a river in Siberian in Russian Krasnoyarsk Krai.", " It is a left bank tributary of the Yenisei River.", " The name of the River Kem comes from the ancient word \"kem\" or \"hem\" that has a meaning of \"great river\".", " This toponymy is very popular and widespread from Siberia up to the Karelia and Finland.", " The river flows across the West Siberian Plain through the districts of Bolshemurtinsky, Kazachinsky, Pirovsky, and Yeniseysky District before discharging into the Yenisei River close to the town of Yeniseysk at 2045 kilometers before the mouth.", " The River Kem is 356 kilometres (221 miles) long.", " The Kem River basin covers a total area of 8,940 square kilometres (3,452 square miles).", " The most important tributaries of the River Kem are Tiya (Russian: \u0422\u044b\u044f ) at the 97 kilometer from the mouth and Belaya (Russian: \u0411\u0435\u043b\u0430\u044f ) at the 115 kilometer from the mouth.", " Both major tributaries are on the left side.", " Source of the River Kem is located in Bolshemurtinsky District where it originate as a small creek in the East Siberian taiga.", " Due to the tributary rivers, towards the mouth river reaches 45 meters of width."]
+                  ],
+                  [
+                    "Rh\u00f4ne",
+                    ["The Rh\u00f4ne ( ; French: \"Le Rh\u00f4ne\" ] ; German: \"Rhone\" ] ; Walliser German: \"Rotten\" ; Italian: \"Rodano\" ] ; Arpitan: \"R\u00f4no\" ] ; Occitan: \"R\u00f2se\" ] ) is one of the major rivers of Europe and has twice the average discharge of the Loire (which is the longest French river), rising in the Rh\u00f4ne Glacier in the Swiss Alps at the far eastern end of the Swiss canton of Valais, passing through Lake Geneva and running through southeastern France.", " At Arles, near its mouth on the Mediterranean Sea, the river divides into two branches, known as the Great Rh\u00f4ne (French: \"Le Grand Rh\u00f4ne\") and the Little Rh\u00f4ne (\"Le Petit Rh\u00f4ne\").", " The resulting delta constitutes the Camargue region."]
+                  ],
+                  [
+                    "Ilek River",
+                    ["The Ilek River ( \"Elek\", Russian: \u0418\u043b\u0435\u043a ) is a steppe river at the southern end of the Ural Mountains.", " It is a tributary of the Ural River and lies in Orenburg Oblast in Russia and Republic of Kazakhstan.", " It rises just south of Orsk, flows south a short distance and then flows westward south of and parallel to the Ural River, with many meanders and oxbow lakes, and joins the Ural about 75 km west of Orenburg.", " Two main cities lie on the banks of the Ilek River: Sol-Iletsk and Aqt\u00f6be (alternate spelling: Akt\u00f6be, Aktyubinsk).", " The Ilek River remains the most polluted water body in the Ural-Caspian basin.", " The content of boron and chromium in the river is caused by the tailing ponds of former chemical plants via ground water.", " The quality class of water in the Ilek River changes from 4 \u2013 \u201cpolluted water\u201d to 6 \u2013 \u201cvery polluted water\u201d.", " A further tributary of the Ilek River is the Bolshaya Chobda.", " It is also of archeological significance since it has been discovered as the site of certain Kurgan (Indo-European) burials.", " ."]
+                  ],
+                  [
+                    "Chassezac",
+                    ["The Chassezac (French: \"le Chassezac\" ) is an 84.6 km long river in the Loz\u00e8re, Gard and Ard\u00e8che \"d\u00e9partements\", southern France, right tributary of the Ard\u00e8che.", " Its source is in the commune of Saint-Fr\u00e9zal-d'Albuges, 2.8 km northeast of Les Chazeaux, main hamlet in the commune.", " It flows generally southeast and flows into the Ard\u00e8che at Saint-Alban-Auriolles, 1.8 km east of the village itself."]
+                  ],
+                  [
+                    "Krupa (Neretva)",
+                    ["The Krupa river is the Neretva left tributary and the main water current of Hutovo Blato, which leads the waters from Gornje Blato and Svitavsko lake into the Neretva river.", " The length of Krupa is 9\u00a0km with an average depth of 5 meters.", " Krupa does not have an actual source, but is actually an arm of Deransko lake.", " Also, the Krupa is a unique river in Europe, because the river flows both ways.", " It flows 'normally' from the 'source' to the mouth and from the mouth to the 'source'.", " This happens when, due to high water level and large quantity of water, river Neretva pushes the Krupa river in opposite direction."]
+                  ]
+                ]
+              },
+              "output": {
+                "answer": "Mediterranean Sea",
+                "sp": [
+                  ["Ard\u00e8che (river)", 0],
+                  ["Rh\u00f4ne", 1]
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
